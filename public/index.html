@@ -1,10 +1,136 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Музыкальный сервис</title><script src="https://cdn.tailwindcss.com"></script><link rel="stylesheet" href="/styles.css"></head>
-<body class="min-h-screen bg-slate-100 text-slate-800"><main class="mx-auto max-w-[1500px] px-4 py-5 sm:px-7">
-<header class="mb-7 flex items-center justify-between gap-4 rounded-2xl border border-slate-300 bg-white px-6 py-5 shadow-sm"><h1 class="text-xl font-semibold sm:text-2xl">Музыкальный сервис</h1><div id="header-user" class="hidden items-center gap-3"><span id="user-email" class="hidden max-w-56 truncate text-sm text-slate-500 sm:inline"></span><button id="logout-button" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm hover:bg-slate-50">Выйти</button></div></header>
-<section id="auth-view" class="mx-auto mt-12 max-w-md rounded-2xl border border-slate-300 bg-white p-7 shadow-sm"><h2 class="mb-2 text-center text-2xl font-semibold">Вход в систему</h2><p class="mb-6 text-center text-sm text-slate-500">Войдите или зарегистрируйте новый аккаунт.</p><div class="mb-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1"><button id="login-tab" class="tab-button active rounded-lg px-4 py-2.5 text-sm">Вход</button><button id="register-tab" class="tab-button rounded-lg px-4 py-2.5 text-sm">Регистрация</button></div><form id="auth-form" class="space-y-4"><label class="block text-sm">Email<input id="email" type="email" autocomplete="email" required maxlength="254" class="field-input"></label><label class="block text-sm">Пароль<input id="password" type="password" autocomplete="current-password" required minlength="6" class="field-input"></label><button id="auth-submit" class="w-full rounded-xl bg-slate-800 px-4 py-3 font-medium text-white hover:bg-slate-700">Войти</button></form><p id="auth-message" role="status" class="mt-4 min-h-5 text-sm text-rose-600"></p></section>
-<section id="denied-view" class="hidden mx-auto mt-12 max-w-xl rounded-2xl border border-amber-300 bg-white p-8 text-center shadow-sm"><h2 class="text-2xl font-semibold">Нет доступа</h2><p class="mt-2 text-slate-500">Эта страница доступна только администратору.</p></section>
-<section id="admin-view" class="hidden"><div class="mb-5 grid gap-5 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
-<section class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm"><h2 class="mb-5 text-lg font-semibold">Поиск / Фильтр</h2><input id="search-track" type="search" placeholder="Поиск по названию..." class="field-input !mt-0"></section>
-<section class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm"><h2 id="form-heading" class="mb-5 text-lg font-semibold">Форма добавления данных</h2><form id="track-form" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_0.8fr_auto]"><input id="track-id" type="hidden"><input id="track-title" required maxlength="120" class="field-input !mt-0" placeholder="Название"><input id="track-artist" required maxlength="100" class="field-input !mt-0" placeholder="Исполнитель"><input id="track-album" required maxlength="120" class="field-input !mt-0" placeholder="Альбом"><input id="track-duration" type="number" min="1" max="86400" required class="field-input !mt-0" placeholder="Длительность (с)"><button id="save-track" class="rounded-xl bg-slate-800 px-5 py-3 font-medium text-white hover:bg-slate-700">Добавить</button><button id="cancel-edit" type="button" class="hidden rounded-xl border border-slate-300 px-4 py-3 text-sm sm:col-span-2 xl:col-span-5">Отменить редактирование</button></form><p id="track-message" role="status" class="mt-3 min-h-5 text-sm"></p></section></div>
-<section class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm"><div class="flex items-center justify-between border-b border-slate-200 px-6 py-5"><h2 class="text-lg font-semibold">Таблица данных</h2><span id="track-count" class="text-sm text-slate-500">Загрузка...</span></div><div class="overflow-x-auto"><table class="w-full min-w-[760px] text-left text-sm"><thead class="bg-slate-50 text-slate-600"><tr><th class="px-6 py-4">Название</th><th class="px-6 py-4">Исполнитель</th><th class="px-6 py-4">Альбом</th><th class="px-6 py-4">Длительность</th><th class="px-6 py-4 text-right">Действия</th></tr></thead><tbody id="tracks-list" class="divide-y divide-slate-200"><tr><td colspan="5" class="px-6 py-10 text-center">Загрузка треков...</td></tr></tbody></table></div></section></section></main><script type="module" src="/app.js"></script></body></html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Музыкальный сервис</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-800">
+    <main class="mx-auto max-w-[1500px] px-4 py-5 sm:px-7">
+      <header
+        class="mb-7 flex items-center justify-between gap-4 rounded-2xl border border-slate-300 bg-white px-6 py-5 shadow-sm"
+      >
+        <h1 class="text-xl font-semibold sm:text-2xl">Музыкальный сервис</h1>
+        <div id="header-user" class="hidden items-center gap-3">
+          <span id="user-email" class="hidden max-w-56 truncate text-sm text-slate-500 sm:inline"></span
+          ><button id="logout-button" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm hover:bg-slate-50">
+            Выйти
+          </button>
+        </div>
+      </header>
+      <section id="auth-view" class="mx-auto mt-12 max-w-md rounded-2xl border border-slate-300 bg-white p-7 shadow-sm">
+        <h2 class="mb-2 text-center text-2xl font-semibold">Вход в систему</h2>
+        <p class="mb-6 text-center text-sm text-slate-500">Войдите или зарегистрируйте новый аккаунт.</p>
+        <div class="mb-5 grid grid-cols-2 rounded-xl bg-slate-100 p-1">
+          <button id="login-tab" class="tab-button active rounded-lg px-4 py-2.5 text-sm">Вход</button
+          ><button id="register-tab" class="tab-button rounded-lg px-4 py-2.5 text-sm">Регистрация</button>
+        </div>
+        <form id="auth-form" class="space-y-4">
+          <label class="block text-sm"
+            >Email<input
+              id="email"
+              type="email"
+              autocomplete="email"
+              required
+              maxlength="254"
+              class="field-input" /></label
+          ><label class="block text-sm"
+            >Пароль<input
+              id="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+              class="field-input" /></label
+          ><button
+            id="auth-submit"
+            class="w-full rounded-xl bg-slate-800 px-4 py-3 font-medium text-white hover:bg-slate-700"
+          >
+            Войти
+          </button>
+        </form>
+        <p id="auth-message" role="status" class="mt-4 min-h-5 text-sm text-rose-600"></p>
+      </section>
+      <section
+        id="denied-view"
+        class="hidden mx-auto mt-12 max-w-xl rounded-2xl border border-amber-300 bg-white p-8 text-center shadow-sm"
+      >
+        <h2 class="text-2xl font-semibold">Нет доступа</h2>
+        <p class="mt-2 text-slate-500">Эта страница доступна только администратору.</p>
+      </section>
+      <section id="admin-view" class="hidden">
+        <div class="mb-5 grid gap-5 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
+          <section class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+            <h2 class="mb-5 text-lg font-semibold">Поиск / Фильтр</h2>
+            <input id="search-track" type="search" placeholder="Поиск по названию..." class="field-input !mt-0" />
+          </section>
+          <section class="rounded-2xl border border-slate-300 bg-white p-6 shadow-sm">
+            <h2 id="form-heading" class="mb-5 text-lg font-semibold">Форма добавления данных</h2>
+            <form id="track-form" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_1fr_0.8fr_auto]">
+              <input id="track-id" type="hidden" /><input
+                id="track-title"
+                required
+                maxlength="120"
+                class="field-input !mt-0"
+                placeholder="Название"
+              /><input
+                id="track-artist"
+                required
+                maxlength="100"
+                class="field-input !mt-0"
+                placeholder="Исполнитель"
+              /><input id="track-album" required maxlength="120" class="field-input !mt-0" placeholder="Альбом" /><input
+                id="track-duration"
+                type="number"
+                min="1"
+                max="86400"
+                required
+                class="field-input !mt-0"
+                placeholder="Длительность (с)"
+              /><button
+                id="save-track"
+                class="rounded-xl bg-slate-800 px-5 py-3 font-medium text-white hover:bg-slate-700"
+              >
+                Добавить</button
+              ><button
+                id="cancel-edit"
+                type="button"
+                class="hidden rounded-xl border border-slate-300 px-4 py-3 text-sm sm:col-span-2 xl:col-span-5"
+              >
+                Отменить редактирование
+              </button>
+            </form>
+            <p id="track-message" role="status" class="mt-3 min-h-5 text-sm"></p>
+          </section>
+        </div>
+        <section class="overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+            <h2 class="text-lg font-semibold">Таблица данных</h2>
+            <span id="track-count" class="text-sm text-slate-500">Загрузка...</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] text-left text-sm">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="px-6 py-4">Название</th>
+                  <th class="px-6 py-4">Исполнитель</th>
+                  <th class="px-6 py-4">Альбом</th>
+                  <th class="px-6 py-4">Длительность</th>
+                  <th class="px-6 py-4 text-right">Действия</th>
+                </tr>
+              </thead>
+              <tbody id="tracks-list" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="5" class="px-6 py-10 text-center">Загрузка треков...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
